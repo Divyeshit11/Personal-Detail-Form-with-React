@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="theme-color" content="#062e3f"/>
+    <meta name="Description" content="Personal Info Form" />
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300&display=swap" rel="stylesheet">
+
+    <!-- CSS files -->
+    <link rel="stylesheet" href="CSS/main.css">
+    <link rel="stylesheet" href="CSS/corner.css">
+
+    <!-- Font Awesome 6 Free CDN (Latest) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" 
+          integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" 
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <title>Personal Details</title>
+</head>
+<body>
+    <!-- ========================== -->
+    <!-- Header Section with Theme Selector -->
+    <!-- ========================== -->
+    <div id="header">
+        <div class="flexrow-container">
+            <!-- Theme buttons -->
+            <div class="standard-theme theme-selector"></div>
+            <div class="light-theme theme-selector"></div>
+            <div class="darker-theme theme-selector"></div>
+        </div>
+        <!-- Title -->
+        <h5 id="title">Personal Details......</h5>
+        <div id="border"></div>
+    </div>
+
+    <!-- ========================== -->
+    <!-- User Input Form (Table Layout) -->
+    <!-- ========================== -->
+    <div class="form-container">
+        <form id="detail-form">
+            <!-- Removed paper plane icon -->
+            <table class="form-table">
+                
+                <tr>
+                    <td><label>Full Name:</label></td>
+                    <td>
+                        <input type="text" name="fullname" id="contact-name" onkeyup="validateName()">
+                        <span id="name-error"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label>Password:</label></td>
+                    <td>
+                        <input type="password" name="password" id="contact-password" onkeyup="validatePassword()">
+                        <span id="password-error"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label>Email:</label></td>
+                    <td>
+                       <input type="email" name="email" onkeyup="validateEmail()">
+<span id="email-error"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label>Phone Number:</label></td>
+                    <td>
+                        <input type="tel" name="phone" id="contact-phone" onkeyup="validatePhone()">
+                        <span id="phone-error"> </span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label>Website/Portfolio:</label></td>
+                    <td>
+                        <input type="url" name="website" onkeyup="validateWebsite()">
+                        <span id="website-error"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label>Date of Birth:</label></td>
+                    <td>
+                        <input type="date" id="contact-dob" onchange="validateDOB()">
+                        <span id="DOB-error"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label>Preferred Contact Time:</label></td>
+                    <td>
+                        <input type="time" id="contact-time" onchange="validatePreferredContactTime()">
+                        <span id="contacttime-error"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label>Favorite Color:</label></td>
+                    <td>
+                        <input type="text" id="favorite-color" onkeyup="validateFavoriteColor()">
+                        <span id="FavoriteColor-error"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label>Age:</label></td>
+                    <td>
+                        <input type="number" name="age" min="1" id="contact-age" onkeyup="validateAge()">
+                        <span id="Age-error"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label>Skill Level (0 -10):</label></td>
+                    <td>
+                        <input type="number" id="skill-level" onkeyup="validateSkillLevel()">
+                        <span id="SkillLevel-error"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label>Gender:</label>
+                        <span id="Gender-error"></span>
+                    </td>
+                    <td>
+                        <input type="radio" name="gender" value="Male" onchange="validateGender()"> Male
+<input type="radio" name="gender" value="Female" onchange="validateGender()"> Female
+                       
+                    </td>
+                </tr>
+                <tr>
+                    <td><label>Interests:</label>
+                <span id="Interest-error"></span>
+                    </td>
+                    <td>
+                        <label><input type="checkbox" name="interests" value="Music" onchange="validateInterests()"> Music</label>
+<label><input type="checkbox" name="interests" value="Sports" onchange="validateInterests()"> Sports</label>
+<label><input type="checkbox" name="interests" value="Coding" onchange="validateInterests()"> Coding</label>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td><label>Country:</label>
+                        <span id="Country-error"></span>
+                    </td>
+                    <td>
+                        <select id="country" onchange="validateCountry()">
+    <option value="" disabled selected>Select Country</option>
+    <option value="USA">USA</option>
+    <option value="India">India</option>
+</select>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label>Languages:</label>
+                        <span id="Language-error"></span>
+                    </td>
+                    <td>
+                        <select name="languages" multiple onchange="validateLanguages()">
+    <option value="English">English</option>
+    <option value="Hindi">Hindi</option>
+    <option value="Gujarati">Gujarati</option>
+    <option value="Other">Other</option>
+</select>
+<span id="Language-error"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label>Bio:</label>
+                        <span id="Bio-error"></span>
+                    </td>
+                    <td><textarea name="bio" rows="4" id="contact-Bio" onkeyup="validateBio()"></textarea>
+</td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="text-align:center;">
+                        <button type="submit">Save</button>
+                        <span id="submit-error"></span> 
+                        <button type="reset">Cancel</button>
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </div>
+
+    <!-- ========================== -->
+    <!-- Table Display for Saved Entries -->
+    <!-- ========================== -->
+    <div id="summary-container">
+        <table id="summary-table" border="1">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Website</th>
+                    <th>DOB</th>
+                    <th>Contact Time</th>
+                    <th>Age</th>
+                    <th>Skill</th>
+                    <th>Gender</th>
+                    <th>Interests</th>
+                    <th>Country</th>
+                    <th>Languages</th>
+                    <th>Bio</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Rows inserted by main.js -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ========================== -->
+    <!-- Footer / Date & Time -->
+    <!-- ========================== -->
+    <div class="version">
+        <p><span id="datetime"></span></p>
+        <script src="JS/time.js"></script>
+    </div>
+
+    <!-- Main JavaScript -->
+    <script src="JS/main.js" type="text/javascript"></script>
+    <script src="JS/script.js"></script>
+</body>
+</html>

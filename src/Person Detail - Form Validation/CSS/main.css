@@ -1,0 +1,286 @@
+/* ============================= */
+/* Reset & Global Layout */
+/* ============================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Work Sans', sans-serif;
+    min-height: 100vh;
+    padding-top: 3%;
+    max-width: 100%;       /* prevent overflow */
+    overflow-x: hidden;    /* remove horizontal scrollbar */
+}
+
+/* ============================= */
+/* Theme Backgrounds */
+/* ============================= */
+.standard {
+    background-image: linear-gradient(100deg, #575656, #062e3f);
+    color: #ffdfdb;
+    transition: 0.3s linear;
+}
+
+.light {
+    background-image: linear-gradient(100deg, #d4f1ff, #ffffff);
+    color: #1a150e;
+    transition: 0.3s linear;
+}
+
+.darker {
+    background-image: linear-gradient(100deg, #001214, #001f29);
+    color: white;
+    transition: 0.3s linear;
+}
+
+/* ============================= */
+/* Header */
+/* ============================= */
+#header, .form, #datetime {
+    margin: 0 1rem;
+    min-height: 10vh;
+    width: 100%;
+}
+
+#header {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    font-size: 3rem;
+    min-height: 25vh;
+    width: 100%;
+}
+
+/* ============================= */
+/* Theme Selector Buttons */
+/* ============================= */
+.flexrow-container {
+    align-items: center;
+    align-self: flex-end;
+    display: flex;
+    justify-content: space-around;
+    margin-right: 3%;
+}
+
+.theme-selector {
+    border: 1px solid #d1dae3;
+    border-radius: 100%;
+    height: 35px;
+    margin: 0 8px;
+    transition: transform 150ms ease-in-out, box-shadow 200ms ease-in-out;
+    width: 35px;
+}
+
+.theme-selector:hover { 
+    box-shadow: white 0 0 8px;
+    cursor: pointer;
+}
+
+.theme-selector:active { transform: scale(0.95); }
+
+.standard-theme { background-image: linear-gradient(100deg, #575656, #062e3f); }
+.light-theme    { background-image: linear-gradient(100deg, #d4f1ff, #ffffff); }
+.darker-theme   { background-image: linear-gradient(100deg, #001214, #001f29); }
+
+/* ============================= */
+/* Title Animation */
+/* ============================= */
+#title {
+    border-right: solid 3px rgba(0, 0, 0, 0.75);
+    white-space: pre;
+    overflow: hidden;     
+    letter-spacing: 0.20rem;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    max-width: 480px;
+    animation: animated-text 2s steps(11,end) 0.5s 1 normal both,
+               animated-cursor 750ms steps(11,end) infinite;
+}
+
+#title.darker-title {
+    animation: animated-text 2s steps(11,end) 0.5s 1 normal both,
+               darker-animated-cursor 750ms steps(11,end) infinite;
+}
+
+/* Text typing animation */
+@keyframes animated-text {
+    from { width: 0%; }
+    to   { width: 480px; }
+}
+
+/* Cursor animations */
+@keyframes animated-cursor {
+    from { border-right-color: rgba(0, 0, 0, 0.75); }
+    to   { border-right-color: transparent; }
+}
+
+@keyframes darker-animated-cursor {
+    from { border-right-color: #01394c; }
+    to   { border-right-color: transparent; }
+}
+
+/* ============================= */
+/* Form Styling */
+/* ============================= */
+form {
+    font-size: 1.2rem;
+    margin: 15px 0;
+    padding: 0.8rem;
+    width: 100%;
+}
+
+/* Form table layout */
+.form-table, .form-table td, .form-table th {
+    border: 1px solid #444;
+    border-collapse: collapse;
+}
+
+.form-table {
+    width: 90%;
+    margin: 20px auto;
+    background: rgba(255,255,255,0.05); /* subtle background */
+}
+
+.form-table td {
+    padding: 10px;
+    vertical-align: middle;
+}
+
+.form-table label {
+    font-weight: bold;
+}
+
+/* ============================= */
+/* Inputs */
+/* ============================= */
+form input, form select, form textarea {
+    padding: 8px;
+    font-size: 15px;
+    border: none;
+    outline: none;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 400px;
+}
+
+/* Input themes */
+form input.standard-input, 
+form select.standard-input, 
+form textarea.standard-input {
+    background-color: #181a1a;
+    color: rgb(247, 226, 223);
+}
+
+form input.light-input, 
+form select.light-input, 
+form textarea.light-input {
+    background-color: #AEB1B4;
+    color: #1a150e;
+}
+
+form input.darker-input, 
+form select.darker-input, 
+form textarea.darker-input {
+    background-color: #01394c;
+    color: white;
+}
+
+/* ============================= */
+/* Buttons */
+/* ============================= */
+button {
+    border: none;
+    outline: none; 
+    transition: box-shadow 200ms ease, background-color 200ms ease-in-out;
+    padding: 10px 15px;
+    font-size: 16px;
+    border-radius: 10px;
+    margin: 5px;
+}
+
+button:hover { cursor: pointer; }
+
+/* Theme-specific buttons */
+button.standard-button { background-color: rgb(247, 226, 223); color: black; }
+button.standard-button:hover { background-color: white; box-shadow: #fff8 0 0 10px; }
+
+button.light-button { background-color: white; color: #1a150e; }
+button.light-button:hover { background-color: #f0f0f0; }
+
+button.darker-button { background-color: #002837; color: white; }
+button.darker-button:hover { background-color: #001f29; }
+
+/* ============================= */
+/* Summary Table (Entries) */
+/* ============================= */
+#summary-table, #summary-table th, #summary-table td {
+    border: 1px solid #444;
+    border-collapse: collapse;
+}
+
+#summary-table {
+    width: 95%;
+    margin: 20px auto;
+    font-size: 15px;
+    text-align: left;
+}
+
+#summary-table th, #summary-table td {
+    padding: 8px 12px;
+}
+
+/* Zebra striping for readability */
+#summary-table tr:nth-child(even) {
+    background-color: rgba(255,255,255,0.05);
+}
+
+#summary-table th {
+    background-color: rgba(0,0,0,0.1);
+}
+
+/* ============================= */
+/* Responsive Adjustments */
+/* ============================= */
+@media only screen and (max-width: 800px) {
+    #header { font-size: 2rem; }
+    #title {
+        animation: animated-text 3s steps(16,end) 0.5s 1 normal both,
+                   animated-cursor 750ms steps(16,end) infinite;
+        margin-bottom: 10px;
+        margin-top: 30px;
+        max-width: 330px;
+    }
+    .form-table, #summary-table { width: 100%; font-size: 14px; }
+}
+
+@media only screen and (max-width: 400px) {
+    #header { font-size: 1.5rem; }
+    #title {
+        animation: animated-text 3.5s steps(16,end) 0.5s 1 normal both,
+                   animated-cursor 750ms steps(16,end) infinite;
+        max-width: 255px;
+    }
+    button { font-size: 14px; padding: 8px 12px; }
+}
+
+.form-table span {
+    position: relative;
+    bottom: 14px;
+    right: 1px;
+    font-size: 14px;
+    color:red;
+}
+#submit-error {
+    color: red;
+}
+
+.form-table span i{
+    color: seagreen;
+}

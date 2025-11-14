@@ -1,0 +1,7 @@
+/* Thin border line under title */
+#border { 
+    height: 4px; 
+    width: 100%; 
+    margin-top: 6px; 
+    background: transparent; 
+}

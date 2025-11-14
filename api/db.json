@@ -1,0 +1,64 @@
+{
+  "users": [
+    {
+      "name": "Divyesh ",
+      "age": 26,
+      "email": "divyesh@test.com",
+      "id": "3abb"
+    },
+    {
+      "name": "Pragati ",
+      "age": 26,
+      "email": "pragati@test.com",
+      "id": "8625"
+    },
+    {
+      "name": "peace",
+      "age": "21",
+      "email": "peace@test.com",
+      "id": "e744"
+    },
+    {
+      "name": "gopal",
+      "age": "30",
+      "email": "gopal@test.com",
+      "id": "d700"
+    },
+    {
+      "name": "hars",
+      "age": "84",
+      "email": "harsh@test.com",
+      "id": "391e"
+    },
+    {
+      "name": "Manav",
+      "age": 21,
+      "email": "manav@test.com",
+      "id": "edf5"
+    },
+    {
+      "name": "rohit",
+      "age": 26,
+      "email": "rohit@test.com",
+      "id": "a462"
+    },
+    {
+      "id": "0aa1",
+      "name": "Abhishek",
+      "email": "abhi@test.com",
+      "age": 30
+    },
+    {
+      "id": "8aed",
+      "name": "gohel",
+      "email": "gohel.test@gmail.com",
+      "age": "25"
+    },
+    {
+      "id": "55ae",
+      "name": "chavada",
+      "email": "chavada.test@gmail.com",
+      "age": "22"
+    }
+  ]
+}
